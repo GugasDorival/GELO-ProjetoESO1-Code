@@ -1,0 +1,46 @@
+-------------------------------------------------------------------------------
+Test set: project.gelo.service.GoogleBooksServiceTest
+-------------------------------------------------------------------------------
+Tests run: 6, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.322 s <<< FAILURE! -- in project.gelo.service.GoogleBooksServiceTest
+project.gelo.service.GoogleBooksServiceTest.buscaPorTituloUsaOperadorIntitleEConverteResultado -- Time elapsed: 0.010 s <<< FAILURE!
+java.lang.AssertionError: Query param [q] expected:<intitle:dom intitle:casmurro> but was:<intitle%3ADom%20intitle%3ACasmurro>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:61)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:128)
+	at org.springframework.test.web.client.match.MockRestRequestMatchers.lambda$queryParam$7(MockRestRequestMatchers.java:195)
+	at org.springframework.test.web.client.DefaultRequestExpectation.match(DefaultRequestExpectation.java:87)
+	at org.springframework.test.web.client.SimpleRequestExpectationManager.matchRequest(SimpleRequestExpectationManager.java:62)
+	at org.springframework.test.web.client.AbstractRequestExpectationManager.validateRequest(AbstractRequestExpectationManager.java:91)
+	at org.springframework.test.web.client.MockRestServiceServer$MockClientHttpRequestFactory$1.executeInternal(MockRestServiceServer.java:324)
+	at org.springframework.mock.http.client.MockClientHttpRequest.execute(MockClientHttpRequest.java:141)
+	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchangeInternal(DefaultRestClient.java:583)
+	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchange(DefaultRestClient.java:540)
+	at org.springframework.web.client.RestClient$RequestHeadersSpec.exchange(RestClient.java:677)
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.executeAndExtract(DefaultRestClient.java:821)
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.body(DefaultRestClient.java:757)
+	at project.gelo.service.GoogleBooksService.buscar(GoogleBooksService.java:63)
+	at project.gelo.service.GoogleBooksServiceTest.buscaPorTituloUsaOperadorIntitleEConverteResultado(GoogleBooksServiceTest.java:59)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+project.gelo.service.GoogleBooksServiceTest.buscaPorAutorUsaOperadorInauthor -- Time elapsed: 0.002 s <<< FAILURE!
+java.lang.AssertionError: Query param [q] expected:<inauthor:machado inauthor:de inauthor:assis> but was:<inauthor%3Amachado%20inauthor%3Ade%20inauthor%3Aassis>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:61)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:128)
+	at org.springframework.test.web.client.match.MockRestRequestMatchers.lambda$queryParam$7(MockRestRequestMatchers.java:195)
+	at org.springframework.test.web.client.DefaultRequestExpectation.match(DefaultRequestExpectation.java:87)
+	at org.springframework.test.web.client.SimpleRequestExpectationManager.matchRequest(SimpleRequestExpectationManager.java:62)
+	at org.springframework.test.web.client.AbstractRequestExpectationManager.validateRequest(AbstractRequestExpectationManager.java:91)
+	at org.springframework.test.web.client.MockRestServiceServer$MockClientHttpRequestFactory$1.executeInternal(MockRestServiceServer.java:324)
+	at org.springframework.mock.http.client.MockClientHttpRequest.execute(MockClientHttpRequest.java:141)
+	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchangeInternal(DefaultRestClient.java:583)
+	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchange(DefaultRestClient.java:540)
+	at org.springframework.web.client.RestClient$RequestHeadersSpec.exchange(RestClient.java:677)
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.executeAndExtract(DefaultRestClient.java:821)
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.body(DefaultRestClient.java:757)
+	at project.gelo.service.GoogleBooksService.buscar(GoogleBooksService.java:63)
+	at project.gelo.service.GoogleBooksServiceTest.buscaPorAutorUsaOperadorInauthor(GoogleBooksServiceTest.java:81)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
