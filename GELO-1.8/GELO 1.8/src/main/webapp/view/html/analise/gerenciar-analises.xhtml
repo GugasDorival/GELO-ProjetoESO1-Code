@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+<f:metadata>
+    <f:event type="preRenderView"
+             listener="#{entrarBean.exigirAdministrador}" />
+
+    <f:event type="preRenderView"
+             listener="#{analiseBean.carregarTodas}" />
+</f:metadata>
+
+<h:head>
+    <title>Gerenciar análises | GELO</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="stylesheet"
+          href="#{facesContext.externalContext.requestContextPath}/view/css/gelo.css" />
+</h:head>
+
+<h:body>
+
+    <header>
+        <a class="brand"
+           href="#{facesContext.externalContext.requestContextPath}/view/html/usuario/perfil.xhtml">
+            GELO
+        </a>
+    </header>
+
+    <main>
+
+        <!-- Cabeçalho -->
+        <section class="card">
+
+            <h1>Gerenciar análises</h1>
+
+            <p class="muted">
+                Somente administradores podem acessar esta página.
+                Aqui você pode visualizar e excluir análises
+                publicadas pelos leitores.
+            </p>
+
+            <h:messages globalOnly="true"
+                        layout="list"
+                        styleClass="messages"
+                        infoClass="success-message" />
+
+        </section>
+
+
+        <!-- Listagem das análises -->
+        <section class="card">
+
+            <h2>Análises publicadas</h2>
+
+            <p class="muted">
+                Para excluir uma análise, informe o motivo da exclusão
+                e utilize o botão correspondente.
+            </p>
+
+            <h:form id="gerenciarAnalisesForm">
+
+                <!-- Campo obrigatório para o motivo da exclusão -->
+                <div class="field">
+
+                    <h:outputLabel for="motivoExclusao"
+                                   value="Motivo da exclusão" />
+
+                    <h:inputTextarea id="motivoExclusao"
+                                     value="#{analiseBean.motivoExclusao}"
+                                     required="true"
+                                     requiredMessage="Informe o motivo da exclusão."
+                                     rows="4"
+                                     styleClass="resenha-texto" />
+
+                    <h:message for="motivoExclusao" />
+
+                </div>
+
+
+                <!-- Mensagem quando não existem análises -->
+                <h:panelGroup layout="block"
+                              rendered="#{empty analiseBean.todasAnalises}">
+
+                    <p class="muted">
+                        Nenhuma análise foi encontrada.
+                    </p>
+
+                </h:panelGroup>
+
+
+                <!-- Tabela -->
+                <div class="table-wrap">
+
+                    <h:dataTable value="#{analiseBean.todasAnalises}"
+                                 var="analise"
+                                 rendered="#{not empty analiseBean.todasAnalises}">
+
+                        <!-- ID -->
+                        <h:column>
+
+                            <f:facet name="header">
+                                ID
+                            </f:facet>
+
+                            <h:outputText value="#{analise.id}" />
+
+                        </h:column>
+
+
+                        <!-- Nome do leitor -->
+                        <h:column>
+
+                            <f:facet name="header">
+                                Leitor
+                            </f:facet>
+
+                            <h:outputText value="#{analise.nomeLeitor}" />
+
+                        </h:column>
+
+
+                        <!-- ID do livro -->
+                        <h:column>
+
+                            <f:facet name="header">
+                                ID do livro
+                            </f:facet>
+
+                            <h:outputText value="#{analise.idGoogle}" />
+
+                        </h:column>
+
+
+                        <!-- Texto da análise -->
+                        <h:column>
+
+                            <f:facet name="header">
+                                Análise
+                            </f:facet>
+
+                            <h:outputText value="#{analise.texto}"
+                                          styleClass="texto-com-quebras" />
+
+                        </h:column>
+
+
+                        <!-- Nota -->
+                        <h:column>
+
+                            <f:facet name="header">
+                                Nota
+                            </f:facet>
+
+                            <h:outputText value="#{analise.estrelas}"
+                                          rendered="#{analise.possuiNota}" />
+
+                            <h:outputText value="Sem nota"
+                                          rendered="#{not analise.possuiNota}" />
+
+                        </h:column>
+
+
+                        <!-- Data -->
+                        <h:column>
+
+                            <f:facet name="header">
+                                Data de publicação
+                            </f:facet>
+
+                            <h:outputText value="#{analise.dataFormatada}" />
+
+                        </h:column>
+
+
+                        <!-- Ação de exclusão -->
+                        <h:column>
+
+                            <f:facet name="header">
+                                Ações
+                            </f:facet>
+
+                            <div class="actions">
+
+                                <h:commandButton value="Excluir"
+                                                 action="#{analiseBean.excluirComoAdministrador(analise.id)}"
+                                                 styleClass="danger"
+                                                 onclick="return confirm('Deseja realmente excluir esta análise?');" />
+
+                            </div>
+
+                        </h:column>
+
+                    </h:dataTable>
+
+                </div>
+
+            </h:form>
+
+        </section>
+
+
+        <!-- Navegação -->
+        <section class="card">
+
+            <h:link outcome="/view/html/usuario/perfil"
+                    value="Voltar para a página inicial"
+                    styleClass="button secondary" />
+
+        </section>
+
+    </main>
+
+
+    <!-- Rodapé -->
+    <footer class="site-footer">
+
+        <a class="footer-brand"
+           href="#{facesContext.externalContext.requestContextPath}/"
+           aria-label="GELO — página inicial">
+            GELO
+        </a>
+
+        <span class="site-footer-separator">·</span>
+
+        <span>
+            Gerenciamento Eletrônico de Livros e Opiniões
+        </span>
+
+    </footer>
+
+</h:body>
+
+</html>
